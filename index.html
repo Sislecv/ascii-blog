@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SISLEVC &mdash; retro blog</title>
+  <meta name="description" content="Explorations at the intersection of terminal aesthetics, distributed systems, and autonomous agents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥</text></svg>">
+</head>
+<body>
+
+  <!-- Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- CRT Overlays -->
+  <div class="crt-overlay"></div>
+  <div class="crt-vignette"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="header-inner">
+        <div class="terminal-banner" id="terminal-banner">
+          <span class="dim">┌──────────────────────────────────────────┐</span>
+          <span class="dim">│</span>  <span class="title">SISLEVC</span> <span class="accent">BLOG</span>  <span class="cyan">v0.1.0</span>           <span class="dim">│</span>
+          <span class="dim">│</span>  <span class="green">~/</span><span class="dim">blog</span> <span class="green">$</span> <span class="amber">retro-futuristic dispatch</span>  <span class="dim">│</span>
+          <span class="dim">│</span>  <span class="dim">--- </span><span class="text-muted">terminal-core / ascii-native</span><span class="dim"> ---</span><span class="dim"> │</span>
+          <span class="dim">└──────────────────────────────────────────┘</span>
+        </div>
+        <nav>
+          <a href="#" class="active">/posts</a>
+          <a href="#">/archive</a>
+          <a href="#">/about</a>
+          <a href="#">/rss</a>
+          <a href="#">/github</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Boot Sequence -->
+    <div class="boot-sequence" id="boot">
+      <div><span class="ok">[OK]</span> POST check passed</div>
+      <div><span class="ok">[OK]</span> loading kernel modules...</div>
+      <div><span class="ok">[OK]</span> initializing Perlin noise engine</div>
+      <div><span class="info">[..]</span> mounting ASCII art filesystem</div>
+      <div><span class="ok">[OK]</span> establishing CRT phosphor matrix</div>
+      <div><span class="info">[..]</span> scanning blog directory...</div>
+      <div id="boot-end"></div>
+      <div><span class="prompt">sislecv@blog:~$</span> ./serve.sh<span class="cursor-blink"></span></div>
+    </div>
+
+    <!-- ASCII Art Hero -->
+    <div class="ascii-hero" id="ascii-hero"></div>
+
+    <!-- Palette Switcher -->
+    <div class="palette-switcher">
+      <button class="palette-btn active" data-palette="cyber">cyber</button>
+      <button class="palette-btn" data-palette="phosphor">phosphor</button>
+      <button class="palette-btn" data-palette="amber">amber</button>
+    </div>
+
+    <!-- Section: Latest Posts -->
+    <div class="section-header">&#9656; latest posts</div>
+    <div class="post-grid" id="post-grid"></div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-block">
+          <div class="label">system</div>
+          <div class="value">
+            status: <span class="accent">online</span><br>
+            uptime: <span id="uptime">0d 0h 0m</span><br>
+            posts: <span class="accent">12</span>
+          </div>
+        </div>
+        <div class="footer-block">
+          <div class="label">stack</div>
+          <div class="value">
+            ascii engine: perlin fbm<br>
+            ui: industrial brutalist<br>
+            deploy: github pages
+          </div>
+        </div>
+        <div class="footer-block">
+          <div class="label">connect</div>
+          <div class="value">
+            github: @sislecv<br>
+            rss: <span class="accent">/feed.xml</span><br>
+            email: hello@sislecv.dev
+          </div>
+        </div>
+      </div>
+      <div class="footer-ascii" id="footer-ascii">
+        <span class="dim">┌───────────────────────────────────────────────┐</span>
+        <span class="dim">│</span>  built with <span class="accent">&diams;</span> in the terminal  <span class="dim">|</span>  est. 2024  <span class="dim">│</span>
+        <span class="dim">└───────────────────────────────────────────────┘</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
